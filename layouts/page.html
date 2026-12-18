@@ -5,6 +5,12 @@
     <h1>{{ .Title }}</h1>
     {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
     {{ partial "postmeta.html" . }}
+    {{ if gt (len .Fragments.Headings) 0 }}
+    <details class="toc-inline">
+      <summary>On this page</summary>
+      {{ .TableOfContents }}
+    </details>
+    {{ end }}
     {{ .Content }}
     <hr>
     <p class="muted">Thanks for reading. Questions or corrections: <a href="https://github.com/noscn/ostrict/issues">open an issue</a>, or follow new posts by <a href="{{ "/index.xml" | relURL }}">RSS</a>.</p>
