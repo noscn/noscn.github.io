@@ -1,0 +1,20 @@
+baseURL = "https://noscn.github.io/"
+languageCode = "en"
+title = "noscn"
+enableRobotsTXT = true
+
+[params]
+  description = "Notes on semantic layers, SQL engines and data tools for AI agents."
+
+[markup.highlight]
+  noClasses = false
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[taxonomies]
+  tag = "tags"
