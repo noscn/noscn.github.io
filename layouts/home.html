@@ -1,14 +1,29 @@
 {{ define "main" }}
-<section class="intro">{{ .Content }}</section>
-{{ $posts := where site.RegularPages "Section" "posts" }}
-{{ if $posts }}
-<h2>Posts</h2>
-<ul class="posts">
-  {{ range $posts.ByDate.Reverse }}
-  <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> <a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-  {{ end }}
-</ul>
-{{ else }}
-<p class="muted">No posts yet.</p>
-{{ end }}
+<main class="container">
+  <section class="hero">
+    <div class="avatar" aria-hidden="true">{{ site.Params.initials }}</div>
+    <div>
+      <p class="hero-title">{{ site.Params.headline }}</p>
+      <p class="hero-text">{{ site.Params.intro }}</p>
+    </div>
+  </section>
+
+  {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ $featured := where $posts "Params.featured" true }}
+  {{ if not $featured }}{{ $featured = first 1 $posts }}{{ end }}
+  <div class="cards">
+    {{ range first 1 $featured }}
+    <a class="card featured" href="{{ .RelPermalink }}">
+      <span class="card-kicker">Featured · {{ .Date.Format "2 Jan 2006" }}</span>
+      <span class="card-title">{{ .Title }}</span>
+      <span class="card-text">{{ .Description }}</span>
+      <span class="card-tags">{{ .ReadingTime }} min read</span>
+    </a>
+    {{ end }}
+    {{ range first 1 site.Params.projects }}{{ partial "projectcard.html" . }}{{ end }}
+  </div>
+
+  <h2>Posts</h2>
+  {{ with $posts }}{{ partial "postlist.html" . }}{{ else }}<p class="muted">No posts yet.</p>{{ end }}
+</main>
 {{ end }}

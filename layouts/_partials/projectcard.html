@@ -1,0 +1,6 @@
+<a class="card" href="{{ .url }}">
+  <span class="card-kicker">Project</span>
+  <span class="card-title">{{ .name }}</span>
+  <span class="card-text">{{ .description }}</span>
+  {{ with .tags }}<span class="card-tags">{{ delimit . " · " }}</span>{{ end }}
+</a>

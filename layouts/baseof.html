@@ -4,19 +4,20 @@
   {{ partial "head.html" . }}
 </head>
 <body>
-  <header class="site">
-    <a class="name" href="{{ "/" | relURL }}">{{ site.Title }}</a>
-    <nav>
-      <a href="{{ "/posts/" | relURL }}">Posts</a>
-      <a href="{{ "/about/" | relURL }}">About</a>
-      <a href="{{ "/index.xml" | relURL }}">RSS</a>
+  {{ $w := cond (and .IsPage (eq .Section "posts")) " wide" "" }}
+  <header class="site container{{ $w }}">
+    <a class="name mono" href="{{ "/" | relURL }}">~/{{ site.Title }}</a>
+    <nav class="mono">
+      {{ $here := .RelPermalink }}
+      {{ range site.Menus.main }}
+      <a href="{{ .URL | relURL }}"{{ if hasPrefix $here (.URL | relURL) }} class="active"{{ end }}>{{ .Name }}</a>
+      {{ end }}
     </nav>
   </header>
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
-  <footer class="site">
-    <a href="https://github.com/noscn">GitHub</a>
+  {{ block "main" . }}{{ end }}
+  <footer class="site container{{ $w }}">
+    <span>© {{ now.Year }} {{ site.Title }}</span>
+    <span><a href="https://github.com/noscn">GitHub</a> · <a href="{{ "/index.xml" | relURL }}">RSS</a></span>
   </footer>
 </body>
 </html>

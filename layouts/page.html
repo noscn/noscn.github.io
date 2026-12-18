@@ -1,8 +1,44 @@
 {{ define "main" }}
-<article>
-  <h1>{{ .Title }}</h1>
-  {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
-  {{ if eq .Section "posts" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ if .Draft }} · <strong>draft</strong>{{ end }}</p>{{ end }}
-  {{ .Content }}
-</article>
+{{ if eq .Section "posts" }}
+<div class="container wide post-layout">
+  <article class="post">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
+    {{ partial "postmeta.html" . }}
+    {{ .Content }}
+    <hr>
+    <p class="muted">Thanks for reading. Questions or corrections: <a href="https://github.com/noscn/ostrict/issues">open an issue</a>, or follow new posts by <a href="{{ "/index.xml" | relURL }}">RSS</a>.</p>
+  </article>
+  {{ if gt (len .Fragments.Headings) 0 }}
+  <aside class="toc">
+    <p class="toc-title">On this page</p>
+    {{ .TableOfContents }}
+  </aside>
+  {{ end }}
+</div>
+<script>
+(function () {
+  var links = document.querySelectorAll('.toc a');
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var byId = {};
+  links.forEach(function (a) { byId[decodeURIComponent(a.hash.slice(1))] = a; });
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && byId[e.target.id]) {
+        links.forEach(function (a) { a.classList.remove('active'); });
+        byId[e.target.id].classList.add('active');
+      }
+    });
+  }, { rootMargin: '0px 0px -70% 0px' });
+  document.querySelectorAll('.post h2[id], .post h3[id]').forEach(function (h) { obs.observe(h); });
+})();
+</script>
+{{ else }}
+<main class="container">
+  <article>
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+  </article>
+</main>
+{{ end }}
 {{ end }}

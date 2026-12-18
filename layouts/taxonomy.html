@@ -1,6 +1,6 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<ul class="posts">
-  {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
-</ul>
+<main class="container">
+  <h1>Tags</h1>
+  <p class="tags">{{ range .Pages }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }} ({{ len .Pages }})</a>{{ end }}</p>
+</main>
 {{ end }}

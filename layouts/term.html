@@ -1,6 +1,6 @@
 {{ define "main" }}
-<h1>{{ .Title }}</h1>
-<ul class="posts">
-  {{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
-</ul>
+<main class="container">
+  <h1><span class="muted">#</span>{{ .Title }}</h1>
+  {{ partial "postlist.html" .Pages.ByDate.Reverse }}
+</main>
 {{ end }}

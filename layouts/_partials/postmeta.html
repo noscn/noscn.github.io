@@ -1,0 +1,8 @@
+<p class="meta">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+  · {{ .ReadingTime }} min read
+  {{ if .Draft }} · <strong>draft</strong>{{ end }}
+</p>
+{{ with .GetTerms "tags" }}
+<p class="tags">{{ range . }}<a class="tag" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</p>
+{{ end }}

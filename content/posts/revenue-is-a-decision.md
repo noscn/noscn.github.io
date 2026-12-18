@@ -4,7 +4,8 @@ subtitle: "Why I think AI agents should call your metric definitions instead of 
 description: "Four revenue traps in a made-up shop, and why metric definitions belong in a tool that agents call."
 date: 2026-12-18
 draft: false
-tags: ["ai", "sql", "semantic-layer"]
+tags: ["semantic-layer", "ai", "sql"]
+featured: true
 ---
 
 Ask an AI agent hooked up to your database for "revenue in March by market" and you'll get

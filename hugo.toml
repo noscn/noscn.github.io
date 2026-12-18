@@ -2,15 +2,43 @@ baseURL = "https://noscn.github.io/"
 languageCode = "en"
 title = "noscn"
 enableRobotsTXT = true
+capitalizeListTitles = false
 
 [params]
   description = "Notes on semantic layers, SQL engines and data tools for AI agents."
+  initials = "SC"
+  headline = "Data tools for AI agents"
+  intro = "I maintain ostrict, an open-source semantic layer. I write about semantic layers, how SQL engines differ, and keeping answers from AI agents reproducible."
+
+  [[params.projects]]
+    name = "ostrict"
+    url = "https://github.com/noscn/ostrict"
+    description = "Semantic layer for AI agents: a strict linter, a SQL compiler and an MCP server."
+    tags = ["Python", "MCP", "11 SQL engines"]
+
+[menus]
+  [[menus.main]]
+    name = "posts"
+    url = "/posts/"
+    weight = 1
+  [[menus.main]]
+    name = "projects"
+    url = "/projects/"
+    weight = 2
+  [[menus.main]]
+    name = "about"
+    url = "/about/"
+    weight = 3
 
 [markup.highlight]
   noClasses = false
 
 [markup.goldmark.renderer]
   unsafe = false
+
+[markup.tableOfContents]
+  startLevel = 2
+  endLevel = 2
 
 [outputs]
   home = ["HTML", "RSS"]
