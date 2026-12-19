@@ -41,8 +41,9 @@
 </script>
 {{ else }}
 <main class="container">
-  <article>
+  <article class="post">
     <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="subtitle">{{ . }}</p>{{ end }}
     {{ .Content }}
   </article>
 </main>

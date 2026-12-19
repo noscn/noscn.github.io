@@ -12,8 +12,8 @@ capitalizeListTitles = false
 
   [[params.projects]]
     name = "ostrict"
-    url = "https://github.com/noscn/ostrict"
-    description = "Semantic layer for AI agents: a strict linter, a SQL compiler and an MCP server."
+    url = "/ostrict/"
+    description = "The same revenue number in every report and every AI answer: each metric defined once and checked automatically."
     tags = ["Python", "MCP", "11 SQL engines"]
 
 [menus]
@@ -22,13 +22,17 @@ capitalizeListTitles = false
     url = "/posts/"
     weight = 1
   [[menus.main]]
+    name = "ostrict"
+    url = "/ostrict/"
+    weight = 2
+  [[menus.main]]
     name = "projects"
     url = "/projects/"
-    weight = 2
+    weight = 3
   [[menus.main]]
     name = "about"
     url = "/about/"
-    weight = 3
+    weight = 4
 
 [markup.highlight]
   noClasses = false

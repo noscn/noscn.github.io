@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 400" width="920" height="400" role="img" aria-labelledby="title desc">
+  <title id="title">Today versus with ostrict</title>
+  <desc id="desc">Today, the same question, revenue in March, gets three different answers from a finance spreadsheet, a sales dashboard and an AI assistant. With ostrict, net revenue is defined once, approved by finance and checked automatically, and the report, the dashboard and the AI assistant all get the same number. The numbers are illustrative.</desc>
+  <style>
+    .bg { fill: #ffffff; stroke: #d0d7de; }
+    .box { fill: #f6f8fa; stroke: #8c959f; stroke-width: 1.5; }
+    .bad { fill: #ffebe9; stroke: #cf222e; stroke-width: 1.5; }
+    .good { fill: #dafbe1; stroke: #1a7f37; stroke-width: 1.5; }
+    .key { fill: #ddf4ff; stroke: #0969da; stroke-width: 1.5; }
+    .h { font: 600 18px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .b { font: 600 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #1f2328; }
+    .n { font: 600 18px ui-monospace, "JetBrains Mono", Consolas, monospace; fill: #1f2328; }
+    .t { font: 13px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+    .q { font: italic 14px -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; fill: #57606a; }
+    .a { stroke: #57606a; stroke-width: 1.6; fill: none; }
+    .ah { fill: #57606a; }
+    .div { stroke: #d0d7de; stroke-width: 1.5; stroke-dasharray: 4 5; }
+    @media (prefers-color-scheme: dark) {
+      .bg { fill: #0d1117; stroke: #30363d; }
+      .box { fill: #161b22; stroke: #6e7681; }
+      .bad { fill: #3c1618; stroke: #f85149; }
+      .good { fill: #0f2e1a; stroke: #3fb950; }
+      .key { fill: #0c2d6b; stroke: #4493f8; }
+      .h, .b, .n { fill: #e6edf3; }
+      .t, .q { fill: #9198a1; }
+      .a { stroke: #9198a1; }
+      .ah { fill: #9198a1; }
+      .div { stroke: #30363d; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path class="ah" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+  <rect class="bg" x="0.5" y="0.5" width="919" height="399" rx="10"/>
+
+  <!-- Today -->
+  <text class="h" x="30" y="42">Today</text>
+  <text class="q" x="30" y="68">"What was revenue in March?"</text>
+
+  <rect class="box" x="30" y="92" width="170" height="64" rx="8"/>
+  <text class="b" x="46" y="118">Finance spreadsheet</text>
+  <rect class="bad" x="226" y="98" width="164" height="52" rx="8"/>
+  <text class="n" x="244" y="130">1,248,300</text>
+  <path class="a" d="M200,124 L222,124" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="30" y="172" width="170" height="64" rx="8"/>
+  <text class="b" x="46" y="198">Sales dashboard</text>
+  <rect class="bad" x="226" y="178" width="164" height="52" rx="8"/>
+  <text class="n" x="244" y="210">1,312,950</text>
+  <path class="a" d="M200,204 L222,204" marker-end="url(#arrow)"/>
+
+  <rect class="box" x="30" y="252" width="170" height="64" rx="8"/>
+  <text class="b" x="46" y="278">AI assistant</text>
+  <rect class="bad" x="226" y="258" width="164" height="52" rx="8"/>
+  <text class="n" x="244" y="290">1,187,400</text>
+  <path class="a" d="M200,284 L222,284" marker-end="url(#arrow)"/>
+
+  <text class="t" x="30" y="348">Three definitions nobody wrote down.</text>
+  <text class="t" x="30" y="368">The meeting is spent finding out which one is right.</text>
+
+  <line class="div" x1="430" y1="30" x2="430" y2="370"/>
+
+  <!-- With ostrict -->
+  <text class="h" x="460" y="42">With ostrict</text>
+  <text class="q" x="460" y="68">The same question</text>
+
+  <rect class="key" x="460" y="132" width="190" height="124" rx="8"/>
+  <text class="b" x="476" y="160">Net revenue</text>
+  <text class="t" x="476" y="184">defined once</text>
+  <text class="t" x="476" y="204">approved by finance</text>
+  <text class="t" x="476" y="224">checked automatically</text>
+  <text class="t" x="476" y="244">on every change</text>
+
+  <path class="a" d="M650,170 C680,170 680,124 700,124" marker-end="url(#arrow)"/>
+  <path class="a" d="M650,194 L700,204" marker-end="url(#arrow)"/>
+  <path class="a" d="M650,218 C680,218 680,284 700,284" marker-end="url(#arrow)"/>
+
+  <rect class="good" x="704" y="98" width="186" height="52" rx="8"/>
+  <text class="t" x="720" y="118">Monthly report</text>
+  <text class="n" x="720" y="141">1,249,034</text>
+  <rect class="good" x="704" y="178" width="186" height="52" rx="8"/>
+  <text class="t" x="720" y="198">Dashboard</text>
+  <text class="n" x="720" y="221">1,249,034</text>
+  <rect class="good" x="704" y="258" width="186" height="52" rx="8"/>
+  <text class="t" x="720" y="278">AI assistant</text>
+  <text class="n" x="720" y="301">1,249,034</text>
+
+  <text class="t" x="460" y="348">One number, and you can see how it was calculated.</text>
+  <text class="t" x="460" y="368">Numbers are illustrative.</text>
+</svg>
