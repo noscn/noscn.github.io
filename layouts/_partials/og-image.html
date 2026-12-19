@@ -1,0 +1,14 @@
+{{- /* Share preview: the site's background with the page title written on it, made at build time. */ -}}
+{{- $base := resources.Get "images/og-base.png" -}}
+{{- $bold := resources.Get "fonts/JetBrainsMono-Bold.ttf" -}}
+{{- $regular := resources.Get "fonts/JetBrainsMono-Regular.ttf" -}}
+{{- $title := cond .IsHome site.Params.headline .Title -}}
+{{- $size := cond (gt (len $title) 40) 58 70 -}}
+{{- $foot := site.BaseURL | replaceRE `^https?://|/$` "" -}}
+{{- if and .IsPage (eq .Section "posts") }}{{ $foot = printf "%s  ·  %d min read" $foot .ReadingTime }}{{ end -}}
+{{- $img := $base.Filter
+    (images.Text (printf "~/%s" site.Title) (dict "font" $regular "color" "#8b949e" "size" 30 "x" 80 "y" 70))
+    (images.Text $title (dict "font" $bold "color" "#f0f6fc" "size" $size "linespacing" 14 "x" 80 "y" 170))
+    (images.Text $foot (dict "font" $regular "color" "#8b949e" "size" 26 "x" 80 "y" 556)) -}}
+{{- $img = $img.Process "png" | resources.Copy (printf "og/%s.png" (cond .IsHome "home" (replace (strings.Trim .RelPermalink "/") "/" "-"))) -}}
+{{- return $img -}}
