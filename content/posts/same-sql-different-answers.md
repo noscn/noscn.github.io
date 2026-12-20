@@ -99,6 +99,8 @@ There's history here. The same thing was [reported in 2023](https://github.com/t
 and fixed for SQL read *as* Oracle. A date literal arriving from any other dialect still becomes a
 cast. I've opened that as [tobymao/sqlglot#9677](https://github.com/tobymao/sqlglot/issues/9677),
 and the `TIMESTAMP_TRUNC` one as [tobymao/sqlglot#9676](https://github.com/tobymao/sqlglot/issues/9676).
+Both were closed as low priority for the core team, so for now anyone generating Oracle SQL from
+another dialect has to handle these two cases themselves.
 
 ## A join that finds nothing
 
