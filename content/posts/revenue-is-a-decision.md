@@ -96,8 +96,8 @@ question the company had already answered once.
 
 ## What that looks like in ostrict
 
-ostrict is the open-source semantic layer I've been building around this idea. It takes the third
-route, kept small. The definitions live in a file in your Git repository rather than inside a BI
+ostrict is the open-source semantic layer I built around this idea. It takes the third route
+without the infrastructure. The definitions live in a file in your Git repository rather than inside a BI
 tool or one platform. CI checks that file the way it checks code. The agent never touches the
 tables directly: it sends a request, and ostrict turns it into SQL from the definitions.
 
@@ -171,8 +171,7 @@ several APIs, Cube Core is the established open-source choice.
 
 ostrict is for the gap in between: Postgres, MySQL, SQL Server and the like, or a mix of them,
 where you want definitions checked like code and don't want to deploy anything beyond a Python
-package. It's young, and right now I'm its only maintainer. I'd rather you hear that from me than
-find out later.
+package. It is open source under Apache 2.0.
 
 ## If you want to try it on your own data
 

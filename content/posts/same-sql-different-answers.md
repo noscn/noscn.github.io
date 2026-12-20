@@ -139,8 +139,8 @@ the unknown segment is `NULL`. It takes a few minutes to set up and runs in seco
 
 ## I got this wrong too
 
-I maintain [ostrict](https://github.com/noscn/ostrict), a small semantic layer that compiles metric
-definitions for several engines, and this isn't me pointing at someone else's code. Until version
+I maintain [ostrict](https://github.com/noscn/ostrict), a semantic layer that compiles metric
+definitions to native SQL for 11 engines, and this isn't me pointing at someone else's code. Until version
 0.8.0, ostrict's week grain on BigQuery used `DATE_TRUNC(…, WEEK)`, which starts weeks on Sunday,
 while every other engine I supported started them on Monday. Nobody noticed, me included, because
 nothing ever compared the two.

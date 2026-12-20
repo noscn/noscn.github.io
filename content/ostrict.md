@@ -85,10 +85,10 @@ version with the rules written down matching it. The rules were written alongsid
 so the demo shows how the traps work and how ostrict holds the rules; it doesn't find them for you. Everything is on [GitHub](https://github.com/noscn/ostrict), and the reasoning
 behind it is in ["Revenue in March" is a decision, not a query](/posts/revenue-is-a-decision/).
 
-## An honest note on where it stands
+## Where it stands
 
-ostrict is a young project and right now I'm its only maintainer. There are no customer case
-studies here, because I'd rather show you a demo you can run than numbers you can't check. If you
-try it on your own data and something gets in the way, [open an issue](https://github.com/noscn/ostrict/issues);
+ostrict is open source under Apache 2.0 and maintained by me. Every release is checked against
+nine real database engines in CI. You won't find customer case studies here: I'd rather show you a
+demo you can run than numbers you can't check. If you try it on your own data and something gets in the way, [open an issue](https://github.com/noscn/ostrict/issues);
 I aim to answer within two working days. You never need to share your data, table names or rules
 to get help.
